@@ -1,0 +1,14 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Màu -->
+    <SolidColorBrush x:Key="MutedBrush"    Color="#94A9D1"/>
+    <SolidColorBrush x:Key="TabBrush"      Color="#15233E"/>
+    <SolidColorBrush x:Key="TabHoverBrush" Color="#1C2F4F"/>
+    <SolidColorBrush x:Key="LineBrush"     Color="#22355A"/>
+    <SolidColorBrush x:Key="IconBrush"     Color="#5FB4E6"/>
+    <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1CAEDD" Offset="0"/>
+        <GradientStop Color="#1282CC" Offset="1"/>
+    </LinearGradientBrush>
+</ResourceDictionary>
