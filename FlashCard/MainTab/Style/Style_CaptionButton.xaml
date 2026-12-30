@@ -5,24 +5,47 @@
         <ResourceDictionary Source="Style_Color.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- STyle cac nut window-->
+    <!-- Style các nút cửa sổ, Content là ký hiệu của font Segoe MDL2 Assets -->
     <Style x:Key="CaptionButton" TargetType="Button">
-    <Setter Property="Foreground" Value="#94A9D1"/>
-    <Setter Property="FontSize" Value="13"/>
-    <Setter Property="Template">
-        <Setter.Value>
-            <ControlTemplate TargetType="Button">
-                <Border x:Name="Bd" Background="Transparent" CornerRadius="6">
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
-                <ControlTemplate.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter TargetName="Bd" Property="Background" Value="#1C2F4F"/>
-                        <Setter Property="Foreground" Value="White"/>
-                    </Trigger>
-                </ControlTemplate.Triggers>
-            </ControlTemplate>
-        </Setter.Value>
-    </Setter>
-</Style>
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource CaptionHoverBrush}"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Phóng to: đổi ký hiệu khi cửa sổ đang phóng to -->
+    <Style x:Key="CaptionMaxButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+        <Setter Property="Content" Value="&#xE922;"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                <Setter Property="Content" Value="&#xE923;"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Đóng: hover đỏ -->
+    <Style x:Key="CaptionCloseButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource CloseHoverBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="StudyMate.DeckListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="697" d:DesignWidth="1344">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="256"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,24,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="360"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Vùng banner -->
+            <Border x:Name="BannerArea" Grid.Row="0" Style="{StaticResource PanelBox}"/>
+
+            <!-- Vùng lưới bộ thẻ: mỗi ô có lề 9,8 (cách nhau 18 ngang, 16 dọc), lề âm bỏ phần thừa ở mép -->
+            <ScrollViewer Grid.Row="1" Margin="0,24,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <UniformGrid Columns="3" VerticalAlignment="Top" Margin="-9,-8">
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                    <Border Style="{StaticResource PanelBox}" Height="119" Margin="9,8"/>
+                </UniformGrid>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Vùng hôm nay -->
+        <Border x:Name="TodayPanel" Grid.Column="1" Style="{StaticResource PanelBox}"/>
+    </Grid>
+</UserControl>

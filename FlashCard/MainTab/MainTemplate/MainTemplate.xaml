@@ -3,74 +3,82 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:StudyMate"
         mc:Ignorable="d"
-        Title="StudyMate" Height="840" Width="1291">
+        Title="StudyMate" Height="790" Width="1344" MinHeight="640" MinWidth="960"
+        Background="{StaticResource WindowBrush}" FontFamily="Segoe UI" UseLayoutRounding="True">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="56" ResizeBorderThickness="6"
+        <WindowChrome CaptionHeight="50" ResizeBorderThickness="6"
                       GlassFrameThickness="0" CornerRadius="0"/>
     </WindowChrome.WindowChrome>
 
-    <Grid ShowGridLines="True" Background="#0A1121">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="43"/>
         </Grid.RowDefinitions>
 
-        <!-- ROW 0: nút cửa sổ -->
-        <StackPanel Grid.Row="0" Orientation="Horizontal"
-                    HorizontalAlignment="Right" VerticalAlignment="Top"
-                    WindowChrome.IsHitTestVisibleInChrome="True">
-            <Button Content="—" Width="44" Height="32" Click="Min_Click"   Style="{StaticResource CaptionButton}"/>
-            <Button Content="▢" Width="44" Height="32" Click="Max_Click"   Style="{StaticResource CaptionButton}"/>
-            <Button Content="✕" Width="44" Height="32" Click="Close_Click" Style="{StaticResource CaptionButton}"/>
-        </StackPanel>
+        <!-- ROW 0: thanh điều hướng -->
+        <Border Grid.Row="0" Background="{StaticResource BarBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="33,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-        <!-- ROW 1: tab + tài khoản -->
-        <Grid Grid.Row="1" ShowGridLines="True">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
+                <!-- Tab, trang mặc định được chọn trong code-behind -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton x:Name="TabDeckList" Style="{StaticResource TabButton}" Content="Bộ thẻ"
+                                 Tag="{StaticResource IconDeck}" Checked="Tab_Checked"/>
+                    <RadioButton x:Name="TabCardManager" Style="{StaticResource TabButton}" Content="Quản lý thẻ"
+                                 Tag="{StaticResource IconNotes}" Checked="Tab_Checked"/>
+                    <RadioButton x:Name="TabPractice" Style="{StaticResource TabButton}" Content="Thực hành"
+                                 Tag="{StaticResource IconRocket}" Checked="Tab_Checked"/>
+                    <RadioButton x:Name="TabStatistics" Style="{StaticResource TabButton}" Content="Thống kê"
+                                 Tag="{StaticResource IconBars}" Checked="Tab_Checked"/>
+                </StackPanel>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal"
-                        VerticalAlignment="Bottom" Margin="30,0,0,0"
-                        WindowChrome.IsHitTestVisibleInChrome="True">
-                <RadioButton x:Name="TabMainScreen" Style="{StaticResource TabButton}" Content="Bộ thẻ"
-                             Tag="{StaticResource IconLayers}" IsChecked="True"/>
-                <RadioButton x:Name="TabCardManager" Style="{StaticResource TabButton}" Content="Quản lý thẻ"
-                             Tag="{StaticResource IconBook}"/>
-                <RadioButton x:Name="TabPractice" Style="{StaticResource TabButton}" Content="Thực hành"
-                             Tag="{StaticResource IconBrain}"/>
-                <RadioButton x:Name="TabOverView" Style="{StaticResource TabButton}" Content="Thống kê"
-                             Tag="{StaticResource IconChart}"/>
-            </StackPanel>
+                <!-- Chỉ hiện ở tab Bộ thẻ -->
+                <Button Grid.Column="2" Content="Tạo bộ thẻ" Style="{StaticResource CreateButton}"
+                        Click="CreateDeck_Click" VerticalAlignment="Center"
+                        Visibility="{Binding IsChecked, ElementName=TabDeckList, Converter={StaticResource BoolToVis}}"/>
 
-            <Button Grid.Column="1" Content="StudyMate!"
-                    Style="{StaticResource AccountButton}" Click="Account_Click"
-                    VerticalAlignment="Bottom" Margin="0,0,20,6"
-                    WindowChrome.IsHitTestVisibleInChrome="True"/>
-        </Grid>
+                <!-- Tài khoản -->
+                <Button Grid.Column="3" Content="StudyMate!" Tag="P" Style="{StaticResource AccountButton}"
+                        Click="Account_Click" VerticalAlignment="Center" Margin="22,0,16,0"/>
 
-        <!-- ROW 2: panel chính, mỗi tab hiện một màn hình trong Tab_Content -->
-        <Border Grid.Row="2" Margin="20,0,20,20" Background="#0F1C2F" CornerRadius="16"
-                BorderBrush="#22355A" BorderThickness="1">
-            <Grid>
-                <local:MainScreen x:Name="MainScreenView"
-                    Visibility="{Binding IsChecked, ElementName=TabMainScreen, Converter={StaticResource BoolToVis}}"/>
-                <local:CardManager x:Name="CardManagerView"
-                    Visibility="{Binding IsChecked, ElementName=TabCardManager, Converter={StaticResource BoolToVis}}"/>
-                <local:Practice x:Name="PracticeView"
-                    Visibility="{Binding IsChecked, ElementName=TabPractice, Converter={StaticResource BoolToVis}}"/>
-                <local:OverView x:Name="OverViewView"
-                    Visibility="{Binding IsChecked, ElementName=TabOverView, Converter={StaticResource BoolToVis}}"/>
+                <!-- Nút cửa sổ -->
+                <StackPanel Grid.Column="4" Orientation="Horizontal">
+                    <Button Content="&#xE921;" Click="Min_Click" Style="{StaticResource CaptionButton}"
+                            AutomationProperties.Name="Thu nhỏ"/>
+                    <Button Click="Max_Click" Style="{StaticResource CaptionMaxButton}"
+                            AutomationProperties.Name="Phóng to"/>
+                    <Button Content="&#xE8BB;" Click="Close_Click" Style="{StaticResource CaptionCloseButton}"
+                            AutomationProperties.Name="Đóng"/>
+                </StackPanel>
             </Grid>
         </Border>
+
+        <!-- ROW 1: trang của tab đang chọn, phóng theo kích thước vùng PageArea -->
+        <Border x:Name="PageArea" Grid.Row="1" SizeChanged="PageArea_SizeChanged">
+            <ContentControl x:Name="PageHost" Focusable="False">
+                <ContentControl.LayoutTransform>
+                    <ScaleTransform x:Name="PageScale"/>
+                </ContentControl.LayoutTransform>
+            </ContentControl>
+        </Border>
+
+        <!-- ROW 2: thanh dưới, để trống -->
+        <Border Grid.Row="2" Background="{StaticResource BarBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0"/>
     </Grid>
 </Window>

@@ -3,54 +3,49 @@
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Style_Color.xaml"/>
-        <ResourceDictionary Source="Style_Icon.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- Style tab -->
+    <!-- Tab trên thanh điều hướng. Tag = icon vẽ trên khung 24x24 -->
     <Style x:Key="TabButton" TargetType="RadioButton">
         <Setter Property="GroupName" Value="MainTabs"/>
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
-        <Setter Property="Background" Value="{StaticResource TabBrush}"/>
-        <Setter Property="FontSize" Value="15"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Height" Value="46"/>
-        <Setter Property="Padding" Value="22,0"/>
-        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Height" Value="27"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Bd"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{StaticResource LineBrush}"
-                            BorderThickness="1,1,1,0"
-                            CornerRadius="10,10,0,0"
-                            Padding="{TemplateBinding Padding}">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Path x:Name="Icon" Data="{TemplateBinding Tag}"
-                                  Stroke="{StaticResource IconBrush}" StrokeThickness="2"
-                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
-                            <ContentPresenter VerticalAlignment="Center"/>
+                    <Grid>
+                        <!-- Nền tách riêng để hiệu ứng sáng không làm mờ chữ -->
+                        <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent"
+                                BorderThickness="1" CornerRadius="6"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                    Margin="{TemplateBinding Padding}">
+                            <Viewbox Width="14" Height="14" Margin="1,0,6,0">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="{TemplateBinding Tag}"
+                                          Stroke="{TemplateBinding Foreground}" StrokeThickness="2"
+                                          StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                </Canvas>
+                            </Viewbox>
+                            <ContentPresenter VerticalAlignment="Center" Margin="0,-2,1,0"/>
                         </StackPanel>
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="Tag" Value="{StaticResource IconChart}">
-                            <Setter TargetName="Icon" Property="Fill"
-                                    Value="{Binding Stroke, RelativeSource={RelativeSource Self}}"/>
-                            <Setter TargetName="Icon" Property="StrokeThickness" Value="0"/>
-                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{StaticResource TabHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBrush}"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#6FD3F5"/>
-                            <Setter TargetName="Icon" Property="Stroke" Value="White"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource TabActiveBrush}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource TabActiveLineBrush}"/>
                             <Setter Property="Foreground" Value="White"/>
                             <Setter TargetName="Bd" Property="Effect">
                                 <Setter.Value>
-                                    <DropShadowEffect Color="#1CAEDD" BlurRadius="20" ShadowDepth="0" Opacity="0.6"/>
+                                    <DropShadowEffect Color="#2FA5CF" BlurRadius="14" ShadowDepth="0" Opacity="0.45"/>
                                 </Setter.Value>
                             </Setter>
                         </Trigger>
