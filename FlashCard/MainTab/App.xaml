@@ -9,9 +9,11 @@
                 <ResourceDictionary Source="Style/Style_Icon.xaml"/>
                 <ResourceDictionary Source="Style/Style_AccButton.xaml"/>
                 <ResourceDictionary Source="Style/Style_CaptionButton.xaml"/>
-                <!-- Để cuối: trigger IconChart cần cùng đối tượng icon với MainTemplate.xaml -->
                 <ResourceDictionary Source="Style/Style_MainTabButton.xaml"/>
+                <ResourceDictionary Source="Style/Style_CreateButton.xaml"/>
+                <ResourceDictionary Source="Style/Style_Panel.xaml"/>
+                <ResourceDictionary Source="Style/Style_ScrollBar.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
-</Application>
+</Application>
