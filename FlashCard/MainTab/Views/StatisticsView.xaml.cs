@@ -1,4 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using System.Windows;
+using System.Windows.Controls;
 
 namespace StudyMate
 {
@@ -7,6 +8,7 @@ namespace StudyMate
         public StatisticsView()
         {
             InitializeComponent();
+            DeckItems.ItemsSource = SampleData.Decks;
         }
     }
 }

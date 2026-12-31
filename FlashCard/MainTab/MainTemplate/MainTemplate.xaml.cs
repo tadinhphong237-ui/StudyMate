@@ -35,8 +35,12 @@ namespace StudyMate
             PageScale.ScaleX = PageScale.ScaleY = scale;
         }
 
-        private void CreateDeck_Click(object sender, RoutedEventArgs e)
+        private void CreateDeck_Click(object sender, RoutedEventArgs e) => _deckList?.ShowCreatePanel();
+
+        public void OpenCards(Deck deck)
         {
+            TabCardManager.IsChecked = true;
+            _cardManager!.SelectDeck(deck);
         }
 
         private void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

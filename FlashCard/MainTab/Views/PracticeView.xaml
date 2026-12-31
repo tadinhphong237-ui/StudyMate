@@ -1,10 +1,21 @@
-﻿<UserControl x:Class="StudyMate.PracticeView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d"
-             d:DesignHeight="697" d:DesignWidth="1344">
-    <TextBlock Text="Thực hành" Foreground="{StaticResource MutedBrush}" FontSize="20"
-               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+﻿<UserControl x:Class="StudyMate.PracticeView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Foreground="{StaticResource TextBrush}">
+<Grid Margin="40">
+  <StackPanel x:Name="Menu">
+    <TextBlock Text="Chọn bộ thẻ" FontSize="24" Margin="4"/>
+    <ComboBox x:Name="DeckBox" Width="300" HorizontalAlignment="Left" DisplayMemberPath="Name" Margin="4,4,4,24"/>
+    <ItemsControl x:Name="Modes">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate><DataTemplate>
+        <Button Content="{Binding}" Height="180" FontSize="24" Style="{StaticResource Btn}" Margin="8" Click="Mode_Click"/>
+      </DataTemplate></ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+  <Border x:Name="ModePage" Style="{StaticResource PanelBox}" Visibility="Collapsed">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock x:Name="ModeTitle" FontSize="28" Margin="8"/>
+      <TextBlock Text="Chức năng sẽ được làm ở bước sau" Foreground="{StaticResource MutedBrush}" Margin="8"/>
+      <Button Content="← Quay lại" Style="{StaticResource Btn}" Click="Back_Click"/>
+    </StackPanel>
+  </Border>
+</Grid>
 </UserControl>

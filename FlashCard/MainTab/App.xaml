@@ -13,7 +13,8 @@
                 <ResourceDictionary Source="Style/Style_CreateButton.xaml"/>
                 <ResourceDictionary Source="Style/Style_Panel.xaml"/>
                 <ResourceDictionary Source="Style/Style_ScrollBar.xaml"/>
+                <ResourceDictionary Source="Style/Style_View.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
-</Application>
+</Application>
