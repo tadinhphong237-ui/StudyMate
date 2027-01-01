@@ -6,10 +6,8 @@
       <StackPanel>
         <TextBlock Text="Bộ thẻ của bạn" FontSize="28" FontWeight="Bold" Margin="4"/>
         <DockPanel>
-          <ComboBox DockPanel.Dock="Right" Width="180" Margin="4" SelectedIndex="0">
-            <ComboBoxItem Content="Tất cả danh mục"/><ComboBoxItem Content="Ngoại ngữ"/><ComboBoxItem Content="CNTT"/>
-          </ComboBox>
-          <TextBox Style="{StaticResource Input}" ToolTip="Tìm bộ thẻ"/>
+          <ComboBox x:Name="FilterBox" DockPanel.Dock="Right" Width="180" Margin="4" SelectionChanged="Filter_Changed"/>
+          <TextBox Style="{StaticResource Input}" x:Name="SearchBox" ToolTip="Tìm bộ thẻ" TextChanged="Filter_Changed"/>
         </DockPanel>
       </StackPanel>
     </Border>
@@ -23,7 +21,7 @@
               <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="SemiBold" Margin="0,4"/>
               <TextBlock Foreground="{StaticResource MutedBrush}" Text="{Binding Count, StringFormat={}{0} thẻ}"/>
               <ProgressBar Height="6" Margin="0,8" Value="{Binding Percent, Mode=OneWay}"/>
-              <Button Content="Xem thẻ" Style="{StaticResource Btn}" Click="OpenDeck_Click" HorizontalAlignment="Right"/>
+              <WrapPanel HorizontalAlignment="Right"><Button Content="Xem thẻ" Style="{StaticResource Btn}" Click="OpenDeck_Click"/><Button Content="Sửa" Style="{StaticResource Btn}" Click="Edit_Click"/><Button Content="Xóa" Style="{StaticResource Btn}" Click="Delete_Click"/></WrapPanel>
             </StackPanel>
           </Border>
         </DataTemplate></ItemsControl.ItemTemplate>
@@ -33,17 +31,17 @@
   <Border x:Name="TodayPanel" Grid.Column="1" Style="{StaticResource PanelBox}" Padding="16">
     <StackPanel>
       <TextBlock Text="Hôm nay" FontSize="20" FontWeight="Bold"/>
-      <TextBlock Text="12 thẻ cần ôn" Foreground="{StaticResource MutedBrush}" Margin="0,8"/>
+      <TextBlock x:Name="TodayText" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,8"/>
     </StackPanel>
   </Border>
   <Border x:Name="CreatePanel" Grid.Column="1" Style="{StaticResource PanelBox}" Background="{StaticResource PanelBrush}" Padding="12" Visibility="Collapsed">
     <StackPanel>
-      <TextBlock Text="Tạo bộ thẻ" FontSize="20" FontWeight="Bold" Margin="4"/>
-      <TextBlock Text="Tên bộ thẻ" Margin="4,12,4,0"/><TextBox Style="{StaticResource Input}"/>
+      <TextBlock x:Name="PanelTitle" FontSize="20" FontWeight="Bold" Margin="4"/>
+      <TextBlock Text="Tên bộ thẻ" Margin="4,12,4,0"/><TextBox x:Name="NameBox" MaxLength="100" Style="{StaticResource Input}"/>
       <TextBlock Text="Danh mục" Margin="4"/>
-      <ComboBox IsEditable="True" Margin="4"><ComboBoxItem Content="Ngoại ngữ"/><ComboBoxItem Content="CNTT"/></ComboBox>
-      <TextBlock Text="Mô tả" Margin="4"/><TextBox Style="{StaticResource Input}" Height="90" AcceptsReturn="True" TextWrapping="Wrap"/>
-      <Button Content="Lưu" Style="{StaticResource Btn}" Click="ClosePanel_Click"/>
+      <ComboBox x:Name="CategoryBox" IsEditable="True" Margin="4"><ComboBoxItem Content="Ngoại ngữ"/><ComboBoxItem Content="CNTT"/></ComboBox>
+      <TextBlock Text="Mô tả" Margin="4"/><TextBox Style="{StaticResource Input}" x:Name="DescriptionBox" MaxLength="500" Height="90" AcceptsReturn="True" TextWrapping="Wrap"/>
+      <Button Content="Lưu" Style="{StaticResource Btn}" Click="Save_Click"/>
       <Button Content="Hủy" Style="{StaticResource Btn}" Click="ClosePanel_Click"/>
     </StackPanel>
   </Border>

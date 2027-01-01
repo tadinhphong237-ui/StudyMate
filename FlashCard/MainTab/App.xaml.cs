@@ -9,6 +9,12 @@ namespace StudyMate
     /// </summary>
     public partial class App : Application
     {
+        public App() => DispatcherUnhandledException += (_, e) =>
+        {
+            MessageBox.Show(e.Exception.Message, "Lỗi");
+            e.Handled = true;
+        };
+
     }
 
 }

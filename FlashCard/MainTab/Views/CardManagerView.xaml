@@ -2,7 +2,7 @@
 <Grid Margin="20">
   <DockPanel>
     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
-      <ComboBox x:Name="DeckBox" Width="260" DisplayMemberPath="Name" Margin="4"/>
+      <ComboBox x:Name="DeckBox" Width="260" DisplayMemberPath="Name" SelectionChanged="Deck_Changed" Margin="4"/>
       <Button DockPanel.Dock="Right" Content="+ Thêm thẻ" Style="{StaticResource Btn}" Click="Add_Click"/>
     </DockPanel>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -31,7 +31,7 @@
       <StackPanel x:Name="EditForm">
         <TextBlock Text="Mặt trước" Margin="4"/><TextBox x:Name="FrontBox" Style="{StaticResource Input}"/>
         <TextBlock Text="Mặt sau" Margin="4"/><TextBox x:Name="BackBox" Style="{StaticResource Input}"/>
-        <Button Content="Lưu" Style="{StaticResource Btn}" Click="Close_Click"/>
+        <Button Content="Lưu" Style="{StaticResource Btn}" Click="Save_Click"/>
       </StackPanel>
       <Button Content="Đóng" Style="{StaticResource Btn}" Click="Close_Click"/>
     </StackPanel>

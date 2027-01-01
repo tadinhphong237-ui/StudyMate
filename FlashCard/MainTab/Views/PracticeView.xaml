@@ -10,12 +10,21 @@
       </DataTemplate></ItemsControl.ItemTemplate>
     </ItemsControl>
   </StackPanel>
-  <Border x:Name="ModePage" Style="{StaticResource PanelBox}" Visibility="Collapsed">
-    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-      <TextBlock x:Name="ModeTitle" FontSize="28" Margin="8"/>
-      <TextBlock Text="Chức năng sẽ được làm ở bước sau" Foreground="{StaticResource MutedBrush}" Margin="8"/>
-      <Button Content="← Quay lại" Style="{StaticResource Btn}" Click="Back_Click"/>
-    </StackPanel>
+  <Border x:Name="ModePage" Style="{StaticResource PanelBox}" Padding="24" Visibility="Collapsed">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel MaxWidth="800">
+        <TextBlock x:Name="ModeTitle" FontSize="24" Margin="4"/>
+        <Button x:Name="Prompt" MinHeight="160" FontSize="28" Style="{StaticResource Btn}" Click="Prompt_Click"/>
+        <DockPanel x:Name="TypePanel">
+          <Button DockPanel.Dock="Right" Content="Kiểm tra" IsDefault="True" Style="{StaticResource Btn}" Click="Check_Click"/>
+          <TextBox x:Name="AnswerBox" Style="{StaticResource Input}"/>
+        </DockPanel>
+        <UniformGrid x:Name="Options"/>
+        <TextBlock x:Name="Feedback" FontSize="18" TextAlignment="Center" TextWrapping="Wrap" Margin="8"/>
+        <Button x:Name="NextButton" Content="Tiếp theo →" Style="{StaticResource Btn}" Click="Next_Click"/>
+        <Button Content="← Quay lại" Style="{StaticResource Btn}" Click="Back_Click"/>
+      </StackPanel>
+    </ScrollViewer>
   </Border>
 </Grid>
 </UserControl>
